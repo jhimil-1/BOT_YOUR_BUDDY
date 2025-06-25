@@ -398,7 +398,7 @@ class RAGSystem:
             # Generate response using retrieved context
             context = "\n\n".join(hit.payload["text"] for hit in search_result)
             prompt = rag_prompt_template(context, query)
-            response = self.llm.generate([prompt]).generations[0][0].text
+            response = self.llm.generate([prompt])  # Remove .generations[0][0].text
             
             return {
                 "status": "success",
@@ -531,5 +531,5 @@ async def websocket_endpoint(websocket: WebSocket):
 # Main entry point
 if __name__ == "__main__":
     Config.create_dirs()
-    from app.web.gradio_app import launch_interface
+    from app import launch_interface
     launch_interface()
