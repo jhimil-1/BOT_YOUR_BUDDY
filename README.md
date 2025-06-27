@@ -1,13 +1,10 @@
 ---
-title: CrawlyBot
-emoji: 🏢
-colorFrom: blue
-colorTo: red
+title: Buddy Your Bot – RAG Chatbot
+emoji: 🤖
+colorFrom: indigo
+colorTo: blue
 sdk: gradio
-sdk_version: 5.34.2
-app_file: app.py
+sdk_version: "4.25.0"
+app_file: app/web/gradio_app.py
 pinned: false
-license: other
 ---
-
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
