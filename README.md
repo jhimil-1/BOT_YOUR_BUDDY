@@ -1,10 +1,14 @@
 ---
-title: My Awesome App
+title: My Awesome Space
 emoji: 🚀
-colorFrom: indigo
-colorTo: pink
+colorFrom: blue
+colorTo: purple
 sdk: gradio
-sdk_version: "4.14.0"
+sdk_version: "3.36.1"
 app_file: app.py
 pinned: false
 ---
+
+# My Space Description
+
+This is my awesome Hugging Face Space...
