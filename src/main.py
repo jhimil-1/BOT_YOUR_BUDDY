@@ -14,7 +14,7 @@ import re
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from sentence_transformers import SentenceTransformer
-from langchain_ollama import OllamaLLM
+from langchain_community.llms import Ollama
 import json
 import asyncio
 from src.llm import GeminiProvider
