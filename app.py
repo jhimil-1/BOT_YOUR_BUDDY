@@ -33,12 +33,11 @@ def chat_response(
     model_choice: str,
     ollama_url: str,
     gemini_api_key: str,
-    chat_history: List[dict]
-) -> Tuple[List[dict], str]:
+    chat_history: List[Tuple[str, str]]
+) -> Tuple[List[Tuple[str, str]], str]:
     """Generate a chat response with proper error handling"""
     if not session_id:
-        chat_history.append({"role": "user", "content": f"🧑‍💻 {message}"})
-        chat_history.append({"role": "assistant", "content": "🤖 Please index a website first or enter a valid session ID"})
+        chat_history.append(("🧑 " + message, "🤖 Please index a website first or enter a valid session ID"))
         return chat_history, ""
     
     try:
@@ -55,17 +54,15 @@ def chat_response(
             sources = "\n\nSources:\n" + "\n".join(
                 f"- {src['source_url']}" for src in response.get("sources", [])
             ) if response.get("sources") else ""
-            full_response = f"🤖 {answer}{sources}"
+            full_response = answer + sources
         else:
-            full_response = f"🤖 Error: {response.get('message', 'Unknown error')}"
+            full_response = f"Error: {response.get('message', 'Unknown error')}"
             
-        chat_history.append({"role": "user", "content": f"🧑‍💻 {message}"})
-        chat_history.append({"role": "assistant", "content": full_response})
+        chat_history.append(("🧑 " + message, "🤖 " + full_response))
         return chat_history, ""
     except Exception as e:
         logger.error(f"Chat error: {str(e)}")
-        chat_history.append({"role": "user", "content": f"🧑‍💻 {message}"})
-        chat_history.append({"role": "assistant", "content": f"🤖 System error: {str(e)}"})
+        chat_history.append(("🧑 " + message, f"🤖 System error: {str(e)}"))
         return chat_history, ""
 
 def toggle_model_inputs(model_choice: str) -> List[gr.update]:
@@ -218,24 +215,24 @@ with gr.Blocks(title="RAG Chat with Mistral/Gemini", css=custom_css, theme="soft
                         )
                     
                     chatbot = gr.Chatbot(
-                        label="Chat History",
-                        height=500,
-                        avatar_images=(None, None),
-                        show_copy_button=True,
-                        type="messages"  # Use the new format
-                    )
-                    
-                    with gr.Row():
-                        message_input = gr.Textbox(
-                            label="Type your message",
-                            placeholder="Ask about the website content...",
+                    label="Chat History",
+                    height=500,
+                    avatar_images=(None, None),
+                    show_copy_button=True,
+                    type="messages"  # Use OpenAI-style messages
+                )
+
+                with gr.Row():
+                    message_input = gr.Textbox(
+                        label="Type your message",
+                        placeholder="Ask about the website content...",
                             interactive=True,
                             container=False,
                             scale=7,
                             autofocus=True
                         )
                         
-                        send_btn = gr.Button(
+                    send_btn = gr.Button(
                             "Send", 
                             variant="primary",
                             scale=1,
@@ -280,7 +277,7 @@ with gr.Blocks(title="RAG Chat with Mistral/Gemini", css=custom_css, theme="soft
 
 if __name__ == "__main__":
     demo.launch(
-        server_name="0.0.0.0", 
+        server_name="0.0.0.0",
         server_port=7860,
-        favicon_path="https://www.gradio.app/assets/favicon.ico"
+        favicon_path="assets/favicon.ico"  # Local path, not URL
     )
