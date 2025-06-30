@@ -2,8 +2,7 @@ import gradio as gr
 import uuid
 import logging
 from typing import List, Tuple
-# from app.main import RAGSystem
-from main import RAGSystem
+from app.main import RAGSystem
 import asyncio
 
 # Configure logging
