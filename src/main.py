@@ -13,13 +13,12 @@ from urllib.parse import urljoin, urlparse
 import re
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
-from app.prompts.templates import rag_prompt_template
 from sentence_transformers import SentenceTransformer
 from langchain_ollama import OllamaLLM
 import json
 import asyncio
-from app.llm import GeminiProvider
-from app.config import Config
+from src.llm import GeminiProvider
+from src.config import Config
 from qdrant_client.http.exceptions import UnexpectedResponse
 
 # Configure logging
@@ -58,6 +57,7 @@ class SessionManager:
     
     def __init__(self):
         """Initialize with in-memory sessions and Qdrant connection"""
+        from src.prompts.templates import rag_prompt_template
         self.sessions = {}  # In-memory session store
         self.embedding_model = SentenceTransformer(Config.EMBEDDING_MODEL)
         self.qdrant_client = QdrantClient(
@@ -531,5 +531,5 @@ async def websocket_endpoint(websocket: WebSocket):
 # Main entry point
 if __name__ == "__main__":
     Config.create_dirs()
-    from app import launch_interface
+    from src import launch_interface
     launch_interface()
