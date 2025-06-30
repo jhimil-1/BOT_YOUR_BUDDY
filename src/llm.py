@@ -1,7 +1,7 @@
 import logging
 import ollama
 from typing import List, Dict, Optional
-from app.config import Config
+from src.config import Config
 import os
 
 

@@ -17,7 +17,6 @@ from sentence_transformers import SentenceTransformer
 from langchain_community.llms import Ollama
 import json
 import asyncio
-from src.llm import GeminiProvider
 from src.config import Config
 from qdrant_client.http.exceptions import UnexpectedResponse
 
@@ -58,6 +57,8 @@ class SessionManager:
     def __init__(self):
         """Initialize with in-memory sessions and Qdrant connection"""
         from src.prompts.templates import rag_prompt_template
+        from src.llm import GeminiProvider
+        self.llm = GeminiProvider()
         self.sessions = {}  # In-memory session store
         self.embedding_model = SentenceTransformer(Config.EMBEDDING_MODEL)
         self.qdrant_client = QdrantClient(
