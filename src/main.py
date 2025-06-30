@@ -386,6 +386,8 @@ class RAGSystem:
     def process_query(self, session_id: str, query: str) -> Dict[str, Any]:
         """Process user query through RAG pipeline"""
         try:
+            # Import rag_prompt_template here to ensure it's defined
+            from src.prompts.templates import rag_prompt_template
             # Validate and encode query
             query_embedding = self.session_manager.embedding_model.encode(query)
             if isinstance(query_embedding, np.ndarray):
@@ -400,11 +402,18 @@ class RAGSystem:
             # Generate response using retrieved context
             context = "\n\n".join(hit.payload["text"] for hit in search_result)
             prompt = rag_prompt_template(context, query)
-            response = self.llm.generate([prompt])  # Remove .generations[0][0].text
-            
+            response = self.llm.generate([prompt])
+
+
+            if hasattr(response, "generations"):
+                response_text = response.generations[0][0].text
+            else:
+                response_text = response
+
+
             return {
                 "status": "success",
-                "response": response,
+                "response": response_text,
                 "sources": [hit.payload["metadata"] for hit in search_result]
             }
         except Exception as e:

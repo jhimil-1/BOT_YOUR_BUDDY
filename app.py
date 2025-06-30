@@ -33,11 +33,12 @@ def chat_response(
     model_choice: str,
     ollama_url: str,
     gemini_api_key: str,
-    chat_history: List[Tuple[str, str]]
-) -> Tuple[List[Tuple[str, str]], str]:
+    chat_history: List[dict]
+) -> Tuple[List[dict], str]:
     """Generate a chat response with proper error handling"""
     if not session_id:
-        chat_history.append(("🧑 " + message, "🤖 Please index a website first or enter a valid session ID"))
+        chat_history.append({"role": "user", "content": "🧑 " + message})
+        chat_history.append({"role": "assistant", "content": "🤖 Please index a website first or enter a valid session ID"})
         return chat_history, ""
     
     try:
@@ -58,11 +59,13 @@ def chat_response(
         else:
             full_response = f"Error: {response.get('message', 'Unknown error')}"
             
-        chat_history.append(("🧑 " + message, "🤖 " + full_response))
+        chat_history.append({"role": "user", "content": "🧑 " + message})
+        chat_history.append({"role": "assistant", "content": "🤖 " + full_response})
         return chat_history, ""
     except Exception as e:
         logger.error(f"Chat error: {str(e)}")
-        chat_history.append(("🧑 " + message, f"🤖 System error: {str(e)}"))
+        chat_history.append({"role": "user", "content": "🧑 " + message})
+        chat_history.append({"role": "assistant", "content": f"🤖 System error: {str(e)}"})
         return chat_history, ""
 
 def toggle_model_inputs(model_choice: str) -> List[gr.update]:
@@ -279,5 +282,5 @@ if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
         server_port=7860,
-        favicon_path="assets/favicon.ico"  # Local path, not URL
+        #favicon_path="assets/favicon.ico"  # Local path, not URL
     )
