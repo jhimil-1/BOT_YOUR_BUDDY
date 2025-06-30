@@ -18,3 +18,4 @@ python-multipart>=0.0.5
 python-jose[cryptography]>=3.3.0
 python-dateutil>=2.8.2
 gradio>=4.0
+langchain_ollama
