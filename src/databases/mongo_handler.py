@@ -2,7 +2,7 @@ from pymongo import MongoClient
 from pymongo.errors import ServerSelectionTimeoutError, AutoReconnect
 import logging
 from datetime import datetime
-from app.config import Config
+from src.config import Config
 from typing import List, Dict, Optional
 
 class MongoDBHandler:

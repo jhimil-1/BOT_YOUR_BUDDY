@@ -2,7 +2,7 @@ import os
 import pickle
 import logging
 from typing import Dict, List, Any
-from app.config import Config
+from src.config import Config
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct, Filter, FieldCondition, MatchValue
 

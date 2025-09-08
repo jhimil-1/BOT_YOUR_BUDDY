@@ -3,7 +3,7 @@ from sentence_transformers import SentenceTransformer
 import numpy as np
 import logging
 from typing import List, Dict, Optional
-from app.config import Config
+from src.config import Config
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from qdrant_client.http.exceptions import UnexpectedResponse

@@ -8,10 +8,10 @@ from langchain.embeddings import HuggingFaceEmbeddings
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.schema import Document
 
-from app.config import Config
-from app.crawler import URLCrawler
-from app.models import SearchResponse
-from app.embeddings import EmbeddingHandler
+from src.config import Config
+from src.crawler import URLCrawler
+from src.models import SearchResponse
+from src.embeddings import EmbeddingHandler
 
 class VectorStore:
     """

@@ -3,7 +3,7 @@ import logging
 from fastapi import WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 from typing import Optional, Dict
-from app.rag import RAGSystem
+from src.rag import RAGSystem
 
 # Configure logging
 logger = logging.getLogger(__name__)

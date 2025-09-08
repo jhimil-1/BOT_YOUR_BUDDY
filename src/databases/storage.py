@@ -1,5 +1,5 @@
-from app.databases.mongo_handler import MongoDBHandler
-from app.main import SessionManager
+from src.databases.mongo_handler import MongoDBHandler
+from src.main import SessionManager
 import logging
 
 class StorageService:

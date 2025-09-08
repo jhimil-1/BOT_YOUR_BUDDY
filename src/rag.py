@@ -1,11 +1,11 @@
 from typing import List, Dict, Optional
 from datetime import datetime
 import logging
-from app.models import SearchResponse
-from app.main import SessionManager
-from app.vectorstore import VectorStore
-from app.llm import OllamaMistral
-from app.embeddings import EmbeddingHandler
+from src.models import SearchResponse
+from src.main import SessionManager
+from src.vectorstore import VectorStore
+from src.llm import OllamaMistral
+from src.embeddings import EmbeddingHandler
 
 class RAGSystem:
     """

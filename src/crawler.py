@@ -4,7 +4,7 @@ from urllib.parse import urljoin, urlparse
 from typing import List, Set, Optional, Dict
 import logging
 import re
-from app.config import Config
+from src.config import Config
 import aiohttp
 
 class URLCrawler:
